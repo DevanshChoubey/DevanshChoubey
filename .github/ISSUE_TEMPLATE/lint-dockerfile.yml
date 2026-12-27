@@ -1,7 +1,7 @@
-name: "Take the red pill: lint a Dockerfile"
+name: "Check a Dockerfile"
 description: Paste a Dockerfile and radolint replies with what it finds. It only parses the file; nothing is run.
 title: "radolint: lint my Dockerfile"
-labels: ["red-pill"]
+labels: ["dockerfile-lint"]
 body:
   - type: markdown
     attributes:

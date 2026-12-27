@@ -1,6 +1,6 @@
-name: red pill (lint a Dockerfile)
+name: check a Dockerfile
 
-# Runs on issues from the "red pill" form. The issue body is untrusted:
+# Runs on issues from the "Check a Dockerfile" form. The issue body is untrusted:
 # it is never interpolated into a script, only read from the event file by
 # tools/lint_issue.py.
 on:
@@ -16,7 +16,7 @@ env:
 
 jobs:
   lint:
-    if: contains(github.event.issue.labels.*.name, 'red-pill')
+    if: contains(github.event.issue.labels.*.name, 'dockerfile-lint')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -32,7 +32,7 @@ jobs:
           AUTHOR: ${{ github.event.issue.user.login }}
         run: |
           since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label red-pill \
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label dockerfile-lint \
                 --author "$AUTHOR" --search "created:>$since" --json number --jq length)
           echo "count=$n" >> "$GITHUB_OUTPUT"
 
@@ -43,7 +43,7 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
         run: |
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
-            --body "### > rate limit reached"$'\n\n'"The construct takes ${DAILY_LIMIT} Dockerfiles per person per day. Try again tomorrow, or run radolint locally: https://github.com/DevanshChoubey/radolint"
+            --body "### Daily limit reached"$'\n\n'"This bot checks ${DAILY_LIMIT} Dockerfiles per person per day. Try again tomorrow, or run radolint locally: https://github.com/DevanshChoubey/radolint"
           gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason "not planned"
 
       - name: Install radolint (pinned, checksum-verified)
