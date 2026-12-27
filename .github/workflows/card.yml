@@ -34,7 +34,7 @@ jobs:
             git reset --quiet --hard origin/main
             python3 tools/fetch_stats.py
             python3 tools/gen_svgs.py card
-            git add data/stats.json assets/neofetch.svg
+            git add data/stats.json assets/stats.svg
             git diff --cached --quiet && { echo "No changes."; exit 0; }
             git commit --quiet -m "card: refresh stats"
             git push --quiet origin HEAD:main && exit 0

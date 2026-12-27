@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="56" viewBox="0 0 340 56" role="img" aria-label="Check your Dockerfile">
+<title>Check your Dockerfile</title>
+<defs></defs>
+<style>
+  .serif{font-family:Georgia,"Times New Roman","Liberation Serif",serif}.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+  
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="338" height="54" rx="27" fill="#110f0e" stroke="#846543" stroke-width="1.5"/>
+<text x="170" y="35" class="sans" font-size="18" font-weight="600" fill="#f7c780" text-anchor="middle">Check your Dockerfile &#8594;</text>
+</svg>

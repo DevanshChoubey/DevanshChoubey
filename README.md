@@ -1,28 +1,28 @@
-<a href="https://devanshchoubey.me"><img src="assets/matrix-hero.svg" width="100%" alt="Wake up, Devansh. An illustrative agent trace: a supplier email is classified, the order acknowledgement extracted, the PO diffed, schema-checked and evaluated, then synced to the ERP after the buyer approves. I build AI agents that do real operations work."></a>
+<a href="https://devanshchoubey.me"><img src="assets/banner.svg" width="100%" alt="Devansh Choubey. I build AI agents, and write about how they work. Read more at devanshchoubey.me."></a>
 
-I build AI agents that do real work. Today that means agents that read supplier emails, understand them and keep orders current in the ERP, with every step checked before a human signs off.
+I'm an AI engineer. I work on agents that take on real business tasks, such as reading emails and keeping orders up to date, with a person approving what matters. In my own time I build developer tools in Rust.
 
-### Why
+### Writing
 
-<img src="assets/origin.svg" width="100%" alt="Wake up, Devansh. You watched The Matrix and never got over it. You had no idea how hard it is to build one. You started anyway. Agent Smith boots with the mission: save the world. Every problem has a solution. All it takes is a different perspective and the will of fire.">
+A four-part series on what we learned from putting an AI agent into production:
 
-Ever since I watched The Matrix, I've been fascinated by the idea of intelligent machines. As a stupid teenager I didn't know much about programming, or how hard it is to build one. That turned out to be a blessing in disguise: not knowing, I dreamt of making my own Agent Smith to save the world.
+1. **[How to build an AI agent that works in production](https://devanshchoubey.me/blog/ai-agent-that-works-in-production/)**: first understand how humans do the job
+2. **[How to scale AI agents](https://devanshchoubey.me/blog/scale-ai-agents/)**: take the LLM out of the step you can't afford to miss
+3. **[How to evaluate AI agents in production](https://devanshchoubey.me/blog/evaluate-ai-agents/)**: test the workflow, then test your tests
+4. **[LangGraph vs sub-agents vs a single loop](https://devanshchoubey.me/blog/langgraph-vs-single-loop/)**: we built the same agent three ways
 
-I'm still building him, one agent at a time.
+### Projects
 
-### whoami
+- **[shelllint](https://github.com/DevanshChoubey/shelllint)**: ShellCheck in Rust. The same diagnostics, 6.3× faster and with up to 20× less memory on 920 real shell files.
+- **[radolint](https://github.com/DevanshChoubey/radolint)**: a fast Dockerfile linter that can replace hadolint.
+- **[kubecortex-ai](https://github.com/DevanshChoubey/kubecortex-ai)**: a Kubernetes desktop app. Bring your own AI over MCP; nothing changes without your approval.
+- **[device-center](https://github.com/DevanshChoubey/device-center)**: one app for your headphones, earbuds, watches and other Bluetooth devices.
 
-<img src="assets/neofetch.svg" width="100%" alt="Mission: build intelligent machines that help. Origin: The Matrix. Believes every problem has a solution. Fuel: a different perspective and the will of fire. Days: AI agents at QAD. Nights: Rust dev tools and offline-first remotes.">
+Want to try radolint? Paste a Dockerfile into an issue, and a bot replies with what it finds, usually within a minute.
 
-### Side quests
+<a href="https://github.com/DevanshChoubey/DevanshChoubey/issues/new?template=lint-dockerfile.yml"><img src="assets/lint-button.svg" width="260" alt="Check your Dockerfile"></a>
 
-When I'm not building agents, I make the tools I wish existed:
-
-- **[shelllint](https://github.com/DevanshChoubey/shelllint)**: ShellCheck, rewritten in Rust. 6.3× faster, up to 20× less memory.
-- **[radolint](https://github.com/DevanshChoubey/radolint)**: a drop-in replacement for hadolint, in one ~10 MB binary.
-- **[one-remote](https://github.com/DevanshChoubey/one-remote)** and **[aer-remote](https://github.com/DevanshChoubey/aer-remote)**: offline remotes for everything at home. No account, no cloud.
-
-<a href="https://github.com/DevanshChoubey/DevanshChoubey/issues/new?template=red-pill.yml"><img src="assets/red-pill.svg" width="360" alt="Take the red pill: lint a Dockerfile with radolint"></a>
+<img src="assets/stats.svg" width="100%" alt="GitHub stats: contributions in the last year, stars and public repos">
 
 > I believe every problem in this world has a solution. All we need is a different perspective and the will of fire.
 

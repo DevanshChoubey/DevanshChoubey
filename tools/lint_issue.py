@@ -1,4 +1,4 @@
-"""The "red pill" bot: lint a Dockerfile pasted into an issue.
+"""The Dockerfile bot: lint a Dockerfile pasted into an issue.
 
 Everything in the issue is untrusted. The body is read from the event file
 (never interpolated into a shell), radolint only parses it (nothing is run),
@@ -94,13 +94,13 @@ def rule_link(code):
 
 def render_comment(findings):
     if not findings:
-        return ("### > 0 anomalies detected\n\n"
-                "radolint found nothing to fix. This Dockerfile is clean. Welcome to the real world.\n\n"
+        return ("### No problems found\n\n"
+                "radolint found nothing to fix. This Dockerfile is clean.\n\n"
                 + footer(counted=True))
 
     if any(f.get("code") == PARSE_ERROR for f in findings):
         msg = next(f for f in findings if f.get("code") == PARSE_ERROR)
-        return ("### > the construct could not load this file\n\n"
+        return ("### This file couldn't be read\n\n"
                 "radolint could not parse it as a Dockerfile:\n\n"
                 + fence(str(msg.get("message", "")).strip()[:600]) + "\n\n" + footer())
 
@@ -119,7 +119,7 @@ def render_comment(findings):
     codes = sorted({str(f.get("code", "")) for f in findings})
     links = " · ".join(link for link in map(rule_link, codes) if link)
     n = len(findings)
-    return (f"### > {n} {'anomaly' if n == 1 else 'anomalies'} detected ({summary})\n\n"
+    return (f"### {n} {'problem' if n == 1 else 'problems'} found ({summary})\n\n"
             + fence("\n".join(rows)) + "\n\n"
             + (f"Rule docs: {links}\n\n" if links else "")
             + footer(counted=True))
@@ -167,10 +167,10 @@ def cmd_lint(args):
         if codes is not None:
             result = {"counted": True, "codes": codes}
     except Rejected as e:
-        comment = f"### > the construct rejected this request\n\n{e}\n\n{footer()}"
+        comment = f"### This file wasn't checked\n\n{e}\n\n{footer()}"
     except (subprocess.TimeoutExpired, RuntimeError, ValueError, OSError) as e:
         print(f"radolint failed: {e}", file=sys.stderr)
-        comment = ("### > glitch in the matrix\n\n"
+        comment = ("### Something went wrong\n\n"
                    "radolint could not finish on this file. The owner has been notified by the failed run.\n\n"
                    + footer())
         result = {"counted": False, "codes": [], "error": True}

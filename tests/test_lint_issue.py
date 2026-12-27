@@ -1,4 +1,4 @@
-"""Tests for the red-pill bot. Run: python3 -m unittest discover -s tests
+"""Tests for the Dockerfile bot. Run: python3 -m unittest discover -s tests
 
 Tests that need the real binary use RADOLINT=/path/to/radolint and are
 skipped when it is not set.
@@ -77,7 +77,7 @@ class Render(unittest.TestCase):
         self.assertNotIn("@someone", outside)
 
     def test_clean_file(self):
-        self.assertIn("0 anomalies", li.render_comment([]))
+        self.assertIn("No problems found", li.render_comment([]))
 
     def test_rule_links_only_for_valid_codes(self):
         self.assertIsNone(li.rule_link("DL3006](javascript:alert(1))"))
@@ -117,7 +117,7 @@ class EndToEnd(unittest.TestCase):
         comment, result = self.run_lint(form("FROM ubuntu\nRUN apt-get update && apt-get install curl"))
         self.assertTrue(result["counted"])
         self.assertIn("DL3006", result["codes"])
-        self.assertIn("anomalies detected", comment)
+        self.assertIn("problems found", comment)
 
     def test_garbage_is_parse_error_not_counted(self):
         comment, result = self.run_lint(form("hello @everyone $(id)"))
@@ -127,7 +127,7 @@ class EndToEnd(unittest.TestCase):
     def test_rejected_is_not_counted(self):
         comment, result = self.run_lint("")
         self.assertFalse(result["counted"])
-        self.assertIn("rejected", comment)
+        self.assertIn("wasn't checked", comment)
         self.assertNotIn("leaderboard", comment)
 
     def test_counted_reply_mentions_leaderboard(self):
@@ -143,7 +143,7 @@ class Failure(unittest.TestCase):
             li.main(["lint", "--event", str(ev), "--radolint", "/nonexistent/radolint", "--out", d])
             comment = (Path(d) / "comment.md").read_text()
             result = json.loads((Path(d) / "result.json").read_text())
-        self.assertIn("glitch", comment)
+        self.assertIn("Something went wrong", comment)
         self.assertFalse(result["counted"])
 
 
